@@ -1,0 +1,42 @@
+{
+  "name": "pulseboard-discord-stats",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A self-hosted Discord analytics bot with a private web dashboard.",
+  "license": "MIT",
+  "homepage": "https://github.com/cryoneth/pulseboard-oss#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cryoneth/pulseboard-oss.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cryoneth/pulseboard-oss/issues"
+  },
+  "keywords": [
+    "discord",
+    "discord-bot",
+    "analytics",
+    "dashboard",
+    "self-hosted",
+    "sqlite"
+  ],
+  "main": "src/index.js",
+  "scripts": {
+    "start": "NODE_USE_SYSTEM_CA=1 node src/index.js",
+    "dev": "NODE_USE_SYSTEM_CA=1 PULSEBOARD_DEV=true node --watch --watch-preserve-output src/index.js",
+    "deploy": "node src/deploy-commands.js",
+    "check": "NODE_USE_SYSTEM_CA=1 node src/readiness-check.js",
+    "check:dify-content": "NODE_USE_SYSTEM_CA=1 node scripts/dify-content-check.js",
+    "capacity:check": "node scripts/capacity-check.js",
+    "evaluate:content": "node src/content-evaluation.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "discord.js": "^14.27.0",
+    "dotenv": "^16.6.1"
+  }
+}

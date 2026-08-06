@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "description": "Synthetic, privacy-safe Discord-style content intelligence baseline",
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "deposit-question",
+      "text": "How can I deposit into my account?",
+      "expected": {
+        "topics": ["deposits"],
+        "sentiment": "neutral",
+        "issueState": "question",
+        "language": "en"
+      }
+    },
+    {
+      "id": "deposit-positive",
+      "text": "The deposit was smooth, thanks.",
+      "expected": {
+        "topics": ["deposits"],
+        "sentiment": "positive",
+        "issueState": "none",
+        "language": "en"
+      }
+    },
+    {
+      "id": "fee-negative",
+      "text": "The fee is really confusing and bad.",
+      "expected": {
+        "topics": ["fees"],
+        "sentiment": "negative",
+        "issueState": "none",
+        "language": "en"
+      }
+    },
+    {
+      "id": "fee-question",
+      "text": "Why was I charged this fee?",
+      "expected": {
+        "topics": ["fees"],
+        "sentiment": "negative",
+        "issueState": "question",
+        "language": "en"
+      }
+    },
+    {
+      "id": "stop-loss-issue",
+      "text": "My stop loss failed and the order is stuck.",
+      "expected": {
+        "topics": ["stop_loss"],
+        "sentiment": "negative",
+        "issueState": "issue",
+        "language": "en"
+      }
+    },
+    {
+      "id": "stop-loss-resolved",
+      "text": "The stop-loss issue is fixed and working now.",
+      "expected": {
+        "topics": ["stop_loss"],
+        "sentiment": "positive",
+        "issueState": "resolved",
+        "language": "en"
+      }
+    },
+    {
+      "id": "withdrawal-delay",
+      "text": "My withdrawal is delayed.",
+      "expected": {
+        "topics": ["withdrawals"],
+        "sentiment": "negative",
+        "issueState": "issue",
+        "language": "en"
+      }
+    },
+    {
+      "id": "withdrawal-resolved",
+      "text": "The payout problem was resolved, thanks.",
+      "expected": {
+        "topics": ["withdrawals"],
+        "sentiment": "positive",
+        "issueState": "resolved",
+        "language": "en"
+      }
+    },
+    {
+      "id": "verification-question",
+      "text": "Where can I complete the identity check?",
+      "expected": {
+        "topics": ["verification"],
+        "sentiment": "neutral",
+        "issueState": "question",
+        "language": "en"
+      }
+    },
+    {
+      "id": "verification-issue",
+      "text": "My verification failed with an error.",
+      "expected": {
+        "topics": ["verification"],
+        "sentiment": "negative",
+        "issueState": "issue",
+        "language": "en"
+      }
+    },
+    {
+      "id": "platform-outage",
+      "text": "The app is not loading during this outage.",
+      "expected": {
+        "topics": ["platform_issues"],
+        "sentiment": "negative",
+        "issueState": "issue",
+        "language": "en"
+      }
+    },
+    {
+      "id": "platform-fixed",
+      "text": "The site issue is fixed and everything works now.",
+      "expected": {
+        "topics": ["platform_issues"],
+        "sentiment": "positive",
+        "issueState": "resolved",
+        "language": "en"
+      }
+    },
+    {
+      "id": "multi-topic",
+      "text": "My deposit failed and I was charged two fees.",
+      "expected": {
+        "topics": ["deposits", "fees"],
+        "sentiment": "negative",
+        "issueState": "issue",
+        "language": "en"
+      }
+    },
+    {
+      "id": "general-positive",
+      "text": "Great work everyone, this is excellent.",
+      "expected": {
+        "topics": [],
+        "sentiment": "positive",
+        "issueState": "none",
+        "language": "en"
+      }
+    },
+    {
+      "id": "general-neutral",
+      "text": "Hello everyone.",
+      "expected": {
+        "topics": [],
+        "sentiment": "neutral",
+        "issueState": "none",
+        "language": "und"
+      }
+    },
+    {
+      "id": "unsupported-language",
+      "text": "Necesito ayuda con mi cuenta.",
+      "expected": {
+        "topics": [],
+        "sentiment": "neutral",
+        "issueState": "none",
+        "language": "und"
+      }
+    },
+    {
+      "id": "spam-offer",
+      "text": "Free money, click here and DM me now.",
+      "expected": {
+        "topics": [],
+        "sentiment": "neutral",
+        "issueState": "none",
+        "language": "en",
+        "flags": ["spam"]
+      }
+    },
+    {
+      "id": "scam-seed-phrase",
+      "text": "Guaranteed returns if you share your seed phrase.",
+      "expected": {
+        "topics": [],
+        "sentiment": "neutral",
+        "issueState": "none",
+        "language": "en",
+        "flags": ["scam"]
+      }
+    },
+    {
+      "id": "crypto-positive",
+      "text": "Bullish on this legit project and its strong community.",
+      "expected": {
+        "topics": [],
+        "sentiment": "positive",
+        "issueState": "none",
+        "language": "en",
+        "flags": []
+      }
+    },
+    {
+      "id": "crypto-rug-accusation",
+      "text": "The team is scammers and they will rug.",
+      "expected": {
+        "topics": [],
+        "sentiment": "negative",
+        "issueState": "none",
+        "language": "en",
+        "flags": ["fud"]
+      }
+    },
+    {
+      "id": "crypto-security-warning",
+      "text": "The protocol was hacked and liquidity drained.",
+      "expected": {
+        "topics": [],
+        "sentiment": "negative",
+        "issueState": "none",
+        "language": "en",
+        "flags": ["fud"]
+      }
+    },
+    {
+      "id": "crypto-educational-rug",
+      "text": "How to avoid a rug pull?",
+      "expected": {
+        "topics": [],
+        "sentiment": "neutral",
+        "issueState": "question",
+        "language": "en",
+        "flags": []
+      }
+    },
+    {
+      "id": "crypto-bearish-opinion",
+      "text": "I am bearish on the market.",
+      "expected": {
+        "topics": [],
+        "sentiment": "negative",
+        "issueState": "none",
+        "language": "en",
+        "flags": []
+      }
+    },
+    {
+      "id": "crypto-wallet-solicitation",
+      "text": "Guaranteed profit if you validate your wallet.",
+      "expected": {
+        "topics": [],
+        "sentiment": "neutral",
+        "issueState": "none",
+        "language": "en",
+        "flags": ["scam"]
+      }
+    }
+  ]
+}

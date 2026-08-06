@@ -1,0 +1,17 @@
+node_modules/
+
+# Secrets — never commit a real environment file.
+.env
+.env.*
+!.env.example
+
+# Runtime state.
+data/
+coverage/
+
+# Local editor / agent settings.
+.claude/settings.local.json
+.vscode/
+.idea/
+
+.DS_Store
